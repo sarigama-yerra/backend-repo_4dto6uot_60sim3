@@ -41,8 +41,18 @@ class Product(BaseModel):
 # Add your own schemas here:
 # --------------------------------------------------
 
-# Note: The Flames database viewer will automatically:
-# 1. Read these schemas from GET /schema endpoint
-# 2. Use them for document validation when creating/editing
-# 3. Handle all database operations (CRUD) directly
-# 4. You don't need to create any database endpoints!
+class Invoice(BaseModel):
+    """
+    Invoices collection schema
+    Collection name: "invoice"
+    """
+    no_inv: str = Field(..., description="Nomor Invoice (unik, primary key)")
+    item_name: str = Field(..., description="Nama Item")
+    qty: int = Field(..., ge=1, description="Kuantitas")
+    harga: float = Field(..., ge=0, description="Harga per item")
+    ppn_percent: float = Field(..., ge=0, description="PPN dalam persen, misal 11 untuk 11%")
+
+class InvoiceOut(Invoice):
+    subtotal: float = Field(..., ge=0, description="qty * harga")
+    ppn_amount: float = Field(..., ge=0, description="Jumlah PPN dalam rupiah")
+    total: float = Field(..., ge=0, description="Total akhir (subtotal + ppn_amount)")
